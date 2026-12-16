@@ -1,0 +1,221 @@
+import { historyQuizzes } from "./historyQuizzes";
+import type { Quiz } from "./quizTypes";
+
+export type { Quiz, QuizQuestion } from "./quizTypes";
+
+const sampleQuizzes: Quiz[] = [
+  {
+    id: "tin-hoc-co-ban",
+    title: "Tin học cơ bản",
+    subject: "Tin học",
+    topic: "Kiến thức máy tính",
+    description: "Những khái niệm nền tảng về máy tính và công nghệ.",
+    duration: 10,
+    level: "Cơ bản",
+    accent: "blue",
+    questions: [
+      {
+        id: "q1",
+        prompt: "Thành phần nào được xem là “bộ não” của máy tính?",
+        options: ["RAM", "CPU", "Ổ cứng", "Card đồ họa"],
+        answer: 1,
+        explanation: "CPU thực thi các chỉ thị và xử lý dữ liệu trong máy tính.",
+      },
+      {
+        id: "q2",
+        prompt: "Đơn vị nào sau đây có dung lượng lớn nhất?",
+        options: ["Kilobyte (KB)", "Megabyte (MB)", "Gigabyte (GB)", "Terabyte (TB)"],
+        answer: 3,
+        explanation: "Theo thứ tự tăng dần: KB, MB, GB, TB.",
+      },
+      {
+        id: "q3",
+        prompt: "Phím tắt nào thường dùng để sao chép văn bản đã chọn?",
+        options: ["Ctrl + X", "Ctrl + V", "Ctrl + C", "Ctrl + Z"],
+        answer: 2,
+        explanation: "Ctrl + C sao chép nội dung; Ctrl + X cắt và Ctrl + V dán.",
+      },
+      {
+        id: "q4",
+        prompt: "Phần mềm nào sau đây là một hệ điều hành?",
+        options: ["Microsoft Word", "Windows 11", "Google Chrome", "Adobe Photoshop"],
+        answer: 1,
+        explanation: "Windows 11 là hệ điều hành quản lý phần cứng và phần mềm máy tính.",
+      },
+    ],
+  },
+  {
+    id: "lap-trinh-javascript",
+    title: "Nhập môn JavaScript",
+    subject: "Lập trình",
+    topic: "JavaScript",
+    description: "Làm quen với biến, kiểu dữ liệu và cú pháp JavaScript.",
+    duration: 15,
+    level: "Cơ bản",
+    accent: "orange",
+    questions: [
+      {
+        id: "q1",
+        prompt: "Từ khóa nào khai báo một biến có thể gán lại trong JavaScript?",
+        options: ["const", "let", "static", "define"],
+        answer: 1,
+        explanation: "let khai báo biến có phạm vi khối và có thể gán lại.",
+      },
+      {
+        id: "q2",
+        prompt: "Kiểu dữ liệu của giá trị `true` là gì?",
+        options: ["String", "Number", "Boolean", "Object"],
+        answer: 2,
+        explanation: "true và false là hai giá trị thuộc kiểu Boolean.",
+      },
+      {
+        id: "q3",
+        prompt: "Phương thức nào thêm một phần tử vào cuối mảng?",
+        options: ["push()", "pop()", "shift()", "slice()"],
+        answer: 0,
+        explanation: "push() thêm một hoặc nhiều phần tử vào cuối mảng.",
+      },
+      {
+        id: "q4",
+        prompt: "Kết quả của biểu thức `2 + \"3\"` trong JavaScript là gì?",
+        options: ["5", "23", "NaN", "Lỗi cú pháp"],
+        answer: 1,
+        explanation: "Khi cộng số với chuỗi, JavaScript chuyển số thành chuỗi và nối lại.",
+      },
+    ],
+  },
+  {
+    id: "tieng-anh-tu-vung",
+    title: "Từ vựng tiếng Anh thông dụng",
+    subject: "Tiếng Anh",
+    topic: "Từ vựng",
+    description: "Ôn tập những từ tiếng Anh quen thuộc trong giao tiếp.",
+    duration: 10,
+    level: "Cơ bản",
+    accent: "pink",
+    questions: [
+      {
+        id: "q1",
+        prompt: "Từ nào có nghĩa là “thư viện”?",
+        options: ["Bookshop", "Library", "Laboratory", "Bookcase"],
+        answer: 1,
+        explanation: "Library có nghĩa là thư viện; bookshop là hiệu sách.",
+      },
+      {
+        id: "q2",
+        prompt: "Chọn từ đồng nghĩa gần nhất với “begin”.",
+        options: ["Finish", "Start", "Continue", "Forget"],
+        answer: 1,
+        explanation: "Begin và start đều có nghĩa là bắt đầu.",
+      },
+      {
+        id: "q3",
+        prompt: "“I usually ___ coffee in the morning.”",
+        options: ["drink", "drinks", "drinking", "drank"],
+        answer: 0,
+        explanation: "Với chủ ngữ I ở thì hiện tại đơn, động từ giữ nguyên mẫu.",
+      },
+      {
+        id: "q4",
+        prompt: "Từ trái nghĩa với “expensive” là gì?",
+        options: ["Beautiful", "Cheap", "Useful", "Modern"],
+        answer: 1,
+        explanation: "Expensive là đắt; cheap là rẻ.",
+      },
+    ],
+  },
+  {
+    id: "ly-luan-chinh-tri",
+    title: "Những nguyên lý cơ bản",
+    subject: "Lý luận chính trị",
+    topic: "Triết học",
+    description: "Một số nội dung nhập môn trong chương trình lý luận chính trị.",
+    duration: 15,
+    level: "Trung bình",
+    accent: "green",
+    questions: [
+      {
+        id: "q1",
+        prompt: "Triết học nghiên cứu những vấn đề nào?",
+        options: [
+          "Các quy luật riêng của một ngành khoa học",
+          "Những quy luật chung nhất của tự nhiên, xã hội và tư duy",
+          "Các hiện tượng vật lý trong phòng thí nghiệm",
+          "Các quy tắc ứng xử trong đời sống",
+        ],
+        answer: 1,
+        explanation:
+          "Triết học nghiên cứu những quy luật vận động và phát triển chung nhất của tự nhiên, xã hội và tư duy.",
+      },
+      {
+        id: "q2",
+        prompt: "Theo quan điểm duy vật biện chứng, vật chất tồn tại khách quan ở đâu?",
+        options: ["Chỉ trong ý thức con người", "Độc lập với ý thức", "Trong ngôn ngữ", "Trong trí tưởng tượng"],
+        answer: 1,
+        explanation: "Tồn tại khách quan, độc lập với ý thức là thuộc tính cơ bản của vật chất.",
+      },
+      {
+        id: "q3",
+        prompt: "Thực tiễn có vai trò gì đối với nhận thức?",
+        options: [
+          "Chỉ là kết quả cuối cùng của nhận thức",
+          "Là cơ sở, động lực, mục đích và tiêu chuẩn của chân lý",
+          "Không liên quan đến nhận thức",
+          "Chỉ giúp ghi nhớ kiến thức",
+        ],
+        answer: 1,
+        explanation:
+          "Thực tiễn là cơ sở, động lực, mục đích của nhận thức và là tiêu chuẩn kiểm nghiệm chân lý.",
+      },
+      {
+        id: "q4",
+        prompt: "Nhận thức cảm tính thường bao gồm những hình thức nào?",
+        options: ["Cảm giác, tri giác, biểu tượng", "Khái niệm, phán đoán, suy luận", "Giả thuyết, lý thuyết, định luật", "Phân tích, tổng hợp, so sánh"],
+        answer: 0,
+        explanation: "Cảm giác, tri giác và biểu tượng là các hình thức cơ bản của nhận thức cảm tính.",
+      },
+    ],
+  },
+  {
+    id: "kien-thuc-tong-hop",
+    title: "Khám phá kiến thức tổng hợp",
+    subject: "Kiến thức tổng hợp",
+    topic: "Khoa học & đời sống",
+    description: "Khám phá thêm những điều thú vị quanh ta.",
+    duration: 10,
+    level: "Cơ bản",
+    accent: "violet",
+    questions: [
+      {
+        id: "q1",
+        prompt: "Hành tinh nào gần Mặt Trời nhất?",
+        options: ["Sao Kim", "Sao Hỏa", "Sao Thủy", "Trái Đất"],
+        answer: 2,
+        explanation: "Sao Thủy là hành tinh gần Mặt Trời nhất trong Hệ Mặt Trời.",
+      },
+      {
+        id: "q2",
+        prompt: "Nước đóng băng ở nhiệt độ bao nhiêu độ C trong điều kiện tiêu chuẩn?",
+        options: ["0°C", "10°C", "32°C", "100°C"],
+        answer: 0,
+        explanation: "Nước tinh khiết đóng băng ở 0°C trong điều kiện áp suất tiêu chuẩn.",
+      },
+      {
+        id: "q3",
+        prompt: "Đại dương lớn nhất trên Trái Đất là gì?",
+        options: ["Đại Tây Dương", "Ấn Độ Dương", "Bắc Băng Dương", "Thái Bình Dương"],
+        answer: 3,
+        explanation: "Thái Bình Dương là đại dương rộng lớn nhất thế giới.",
+      },
+      {
+        id: "q4",
+        prompt: "Cơ quan nào bơm máu đi khắp cơ thể người?",
+        options: ["Phổi", "Gan", "Tim", "Thận"],
+        answer: 2,
+        explanation: "Tim co bóp để đưa máu lưu thông trong hệ tuần hoàn.",
+      },
+    ],
+  },
+];
+
+export const quizzes: Quiz[] = [...sampleQuizzes, ...historyQuizzes];
